@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Details du projet — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/projects.css">
+  <link rel="stylesheet" href="/css/tasks.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title" id="project-header-title">Details du projet</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary btn-sm" href="/projects">Retour aux projets</a>
+          <button class="btn btn-primary btn-sm" id="open-new-task-btn" type="button">+ Nouvelle tache</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="project-detail-feedback" class="alert hidden" role="alert"></div>
+
+        <!-- En-tete du projet -->
+        <section class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="proj-title-display">Chargement...</h2>
+              <p class="project-card-desc" id="proj-desc-display"></p>
+            </div>
+            <div class="task-actions">
+              <button class="btn btn-secondary btn-sm" id="open-edit-project-btn" type="button">Modifier</button>
+              <button class="btn btn-secondary btn-sm" id="leave-project-btn" type="button">Quitter le projet</button>
+              <button class="btn btn-danger btn-sm" id="delete-project-btn" type="button">Supprimer</button>
+            </div>
+          </div>
+          <div class="project-meta" id="proj-dates-display"></div>
+          <div style="margin-top: 14px;">
+            <div class="progress-row">
+              <span>Progression automatique</span>
+              <span id="proj-progress-label">0%</span>
+            </div>
+            <div class="progress-track" style="height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden;">
+              <div id="proj-progress-bar" style="height: 100%; width: 0%; background: var(--primary);"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid-2" style="margin-bottom: 20px;">
+          <!-- Membres et Invitations -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Membres du projet</h2>
+            </div>
+            <form id="invite-member-form" class="form-row" style="margin-bottom: 14px;" novalidate>
+              <input class="form-control" type="email" id="invite-email" required placeholder="camarade@universite.edu">
+              <button class="btn btn-primary" type="submit">Inviter par e-mail</button>
+            </form>
+            <div id="project-members-list" class="member-list"></div>
+          </section>
+
+          <!-- Journal d'activite -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Activite recente (Redis List)</h2>
+            </div>
+            <div id="project-activity-list" class="activity-list"></div>
+          </section>
+        </div>
+
+        <!-- Taches du projet -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Taches du projet</h2>
+          </div>
+          <div id="project-tasks-list" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modale Edition Projet -->
+  <div id="edit-project-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Modifier le projet</h2>
+        <button class="modal-close" id="close-edit-project-modal" type="button">&times;</button>
+      </div>
+      <form id="edit-project-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="edit-proj-title">Titre</label>
+          <input class="form-control" type="text" id="edit-proj-title" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-proj-desc">Description</label>
+          <textarea class="form-control" id="edit-proj-desc"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="edit-proj-start">Date de debut</label>
+            <input class="form-control" type="date" id="edit-proj-start" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-proj-due">Date limite</label>
+            <input class="form-control" type="date" id="edit-proj-due" required>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Creation / Edition Tache -->
+  <div id="task-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="task-modal-title">Nouvelle tache</h2>
+        <button class="modal-close" id="close-task-modal" type="button">&times;</button>
+      </div>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-edit-id">
+        <div class="form-group">
+          <label class="form-label" for="task-title">Titre</label>
+          <input class="form-control" type="text" id="task-title" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="task-desc">Description</label>
+          <textarea class="form-control" id="task-desc"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="task-type">Type</label>
+            <select class="form-control" id="task-type">
+              <option value="individuelle">Individuelle</option>
+              <option value="collective">Collective</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-priority">Priorite</label>
+            <select class="form-control" id="task-priority">
+              <option value="basse">Basse</option>
+              <option value="moyenne" selected>Moyenne</option>
+              <option value="haute">Haute</option>
+              <option value="urgente">Urgente</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="task-status">Statut</label>
+            <select class="form-control" id="task-status">
+              <option value="a_faire">A faire</option>
+              <option value="en_cours">En cours</option>
+              <option value="terminee">Terminee</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-due">Date limite</label>
+            <input class="form-control" type="date" id="task-due" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Responsable(s)</label>
+          <div id="task-assignees-box" class="assignee-checklist"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Enregistrer la tache</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Commentaires -->
+  <div id="comments-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="comments-modal-title">Commentaires</h2>
+        <button class="modal-close" id="close-comments-modal" type="button">&times;</button>
+      </div>
+      <div id="comments-thread" class="comments-thread"></div>
+      <form id="add-comment-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="new-comment-content">Ajouter un commentaire</label>
+          <textarea class="form-control" id="new-comment-content" required placeholder="Votre message..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Publier</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/project_detail.js"></script>
+</body>
+</html>

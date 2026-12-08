@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">Tableau de bord</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-sm" href="/projects">Nouveau projet</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="dashboard-feedback" class="alert hidden" role="alert"></div>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total des taches</span>
+            <span class="kpi-value" id="kpi-total">0</span>
+          </div>
+          <div class="kpi-card kpi-warning">
+            <span class="kpi-label">A faire</span>
+            <span class="kpi-value" id="kpi-todo">0</span>
+          </div>
+          <div class="kpi-card kpi-primary">
+            <span class="kpi-label">En cours</span>
+            <span class="kpi-value" id="kpi-progress">0</span>
+          </div>
+          <div class="kpi-card kpi-success">
+            <span class="kpi-label">Terminees</span>
+            <span class="kpi-value" id="kpi-done">0</span>
+          </div>
+          <div class="kpi-card kpi-danger">
+            <span class="kpi-label">En retard</span>
+            <span class="kpi-value" id="kpi-overdue">0</span>
+          </div>
+        </section>
+
+        <section class="grid-2" style="margin-bottom: 20px;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Repartition des taches</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="status-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Progression par projet (%)</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="projects-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2" style="margin-bottom: 20px;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Prochaines echeances</h2>
+              <a class="btn btn-secondary btn-sm" href="/calendar">Calendrier</a>
+            </div>
+            <div id="upcoming-list" class="list-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Mes projets</h2>
+              <a class="btn btn-secondary btn-sm" href="/projects">Voir tout</a>
+            </div>
+            <div id="dashboard-projects-list" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Notifications recentes</h2>
+            <a class="btn btn-secondary btn-sm" href="/notifications">Centre de notifications</a>
+          </div>
+          <div id="dashboard-notifs-list" class="list-stack"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

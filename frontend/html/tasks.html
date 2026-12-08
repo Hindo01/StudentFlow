@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Taches — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/tasks.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">Gestion des taches</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="open-global-task-btn" type="button">+ Creer une tache</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="tasks-feedback" class="alert hidden" role="alert"></div>
+
+        <section class="card filter-bar">
+          <div class="form-group">
+            <label class="form-label" for="filter-project">Projet</label>
+            <select class="form-control" id="filter-project">
+              <option value="">Tous les espaces</option>
+              <option value="personal">Taches personnelles</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-status">Statut</label>
+            <select class="form-control" id="filter-status">
+              <option value="">Tous</option>
+              <option value="a_faire">A faire</option>
+              <option value="en_cours">En cours</option>
+              <option value="terminee">Terminee</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-priority">Priorite</label>
+            <select class="form-control" id="filter-priority">
+              <option value="">Toutes</option>
+              <option value="basse">Basse</option>
+              <option value="moyenne">Moyenne</option>
+              <option value="haute">Haute</option>
+              <option value="urgente">Urgente</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-scope">Portee</label>
+            <select class="form-control" id="filter-scope">
+              <option value="all">Toutes les taches</option>
+              <option value="mine">Mes taches assignees</option>
+              <option value="unassigned">Sans responsable (a reprendre)</option>
+            </select>
+          </div>
+        </section>
+
+        <div id="global-tasks-list" class="task-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modale Creation Tache Globale -->
+  <div id="global-task-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Nouvelle tache</h2>
+        <button class="modal-close" id="close-global-task-modal" type="button">&times;</button>
+      </div>
+      <form id="global-task-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="gt-project">Espace de travail</label>
+          <select class="form-control" id="gt-project"><option value="">Tache personnelle (sans projet)</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gt-title">Titre</label>
+          <input class="form-control" type="text" id="gt-title" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gt-desc">Description</label>
+          <textarea class="form-control" id="gt-desc"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="gt-type">Type</label>
+            <select class="form-control" id="gt-type">
+              <option value="individuelle">Individuelle</option>
+              <option value="collective">Collective</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gt-priority">Priorite</label>
+            <select class="form-control" id="gt-priority">
+              <option value="basse">Basse</option>
+              <option value="moyenne" selected>Moyenne</option>
+              <option value="haute">Haute</option>
+              <option value="urgente">Urgente</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gt-due">Date limite</label>
+          <input class="form-control" type="date" id="gt-due" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Responsable(s)</label>
+          <div id="gt-assignees-box" class="assignee-checklist"></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Creer la tache</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Commentaires -->
+  <div id="global-comments-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="global-comments-title">Commentaires</h2>
+        <button class="modal-close" id="close-global-comments-modal" type="button">&times;</button>
+      </div>
+      <div id="global-comments-thread" class="comments-thread"></div>
+      <form id="global-add-comment-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="global-new-comment">Ajouter un commentaire</label>
+          <textarea class="form-control" id="global-new-comment" required></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Publier</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">Mon profil etudiant</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="profile-feedback" class="alert hidden" role="alert"></div>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Informations personnelles</h2>
+            </div>
+            <form id="profile-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="full_name">Nom complet</label>
+                <input class="form-control" type="text" id="full_name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="username">Nom d'utilisateur</label>
+                <input class="form-control" type="text" id="username" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Adresse e-mail</label>
+                <input class="form-control" type="email" id="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="field_of_study">Filiere / Parcours</label>
+                <input class="form-control" type="text" id="field_of_study" placeholder="Ex: Big Data & Developpement Web">
+              </div>
+              <button class="btn btn-primary" type="submit">Enregistrer les modifications</button>
+            </form>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Securite du mot de passe</h2>
+              </div>
+              <form id="password-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="current_password">Mot de passe actuel</label>
+                  <input class="form-control" type="password" id="current_password" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new_password">Nouveau mot de passe</label>
+                  <input class="form-control" type="password" id="new_password" required placeholder="Min. 8 car. avec lettre et chiffre">
+                </div>
+                <button class="btn btn-primary" type="submit">Mettre a jour le mot de passe</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Gestion du compte</h2>
+              </div>
+              <p>La suppression de votre compte est definitive. Vos taches individuelles en cours deviendront disponibles pour les autres membres de vos projets.</p>
+              <form id="delete-account-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="delete_password">Confirmez votre mot de passe</label>
+                  <input class="form-control" type="password" id="delete_password" required>
+                </div>
+                <button class="btn btn-danger" type="submit">Supprimer mon compte</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Fichiers sensibles et environnement
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# Donnees locales et logs
+*.log
+redis_data/
+dump.rdb
+appendonly.aof
+appendonlydir/
+
+# IDE
+.vscode/
+.idea/

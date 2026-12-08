@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">Notifications</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="toggle-unread-btn" type="button">Non lues uniquement</button>
+          <button class="btn btn-primary btn-sm" id="mark-all-read-btn" type="button">Tout marquer comme lu</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="notifications-feedback" class="alert hidden" role="alert"></div>
+        <section class="card">
+          <div id="notifications-list" class="list-stack"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/notifications.js"></script>
+</body>
+</html>

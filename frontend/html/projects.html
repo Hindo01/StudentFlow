@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets — StudentFlow</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/projects.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="StudentFlow">
+        <span>StudentFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" data-page="dashboard" href="/dashboard">Tableau de bord</a>
+        <a class="nav-link" data-page="projects" href="/projects">Projets</a>
+        <a class="nav-link" data-page="tasks" href="/tasks">Taches</a>
+        <a class="nav-link" data-page="calendar" href="/calendar">Calendrier</a>
+        <a class="nav-link" data-page="notifications" href="/notifications">
+          <span>Notifications</span>
+          <span class="nav-badge hidden" id="sidebar-notif-badge">0</span>
+        </a>
+        <a class="nav-link" data-page="profile" href="/profile">Mon profil</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">E</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Etudiant</strong>
+            <small id="sidebar-user-handle">@etudiant</small>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="logout-btn" type="button">Deconnexion</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">Projets &amp; Invitations</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="open-create-project-btn" type="button">+ Nouveau projet</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="projects-feedback" class="alert hidden" role="alert"></div>
+
+        <section class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h2 class="card-title">Invitations recues</h2>
+          </div>
+          <div id="invitations-received-list"></div>
+        </section>
+
+        <section>
+          <div class="toolbar">
+            <h2 class="card-title">Mes projets universitaires</h2>
+          </div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modale Creation de Projet -->
+  <div id="project-modal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="project-modal-title">Creer un nouveau projet</h2>
+        <button class="modal-close" id="close-project-modal" type="button" aria-label="Fermer">&times;</button>
+      </div>
+      <form id="create-project-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="proj-title">Titre du projet</label>
+          <input class="form-control" type="text" id="proj-title" required placeholder="Ex: Plateforme Big Data Redis">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="proj-description">Description</label>
+          <textarea class="form-control" id="proj-description" placeholder="Objectifs, livrables, matieres..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="proj-start">Date de debut</label>
+            <input class="form-control" type="date" id="proj-start" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="proj-due">Date limite</label>
+            <input class="form-control" type="date" id="proj-due" required>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Creer le projet</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/js/projects.js"></script>
+</body>
+</html>

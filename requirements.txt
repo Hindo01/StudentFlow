@@ -1,0 +1,8 @@
+Flask>=3.0.3
+Flask-SocketIO>=5.3.6
+simple-websocket>=1.0.0
+redis>=5.0.8
+python-dotenv>=1.0.1
+Werkzeug>=3.0.3
+pytest>=8.0.0
+fakeredis>=2.23.0
